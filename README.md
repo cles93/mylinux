@@ -1,4 +1,3 @@
--------------------------------------------------------------------------------------------------
 ## mylinux
 
 Post-Install-Skript für eine **Arch Linux (KDE Plasma)** Installation.
@@ -18,7 +17,7 @@ curl -fsSL https://raw.githubusercontent.com/cles93/mylinux/main/post-install.sh
 * **Flatpak:** `Brave Browser`
 * **System & Configs:** Richtet `ZRAM` ein, setzt `fish` als Standard-Shell und übernimmt eigene Einstellungen für `Alacritty` und `KDE Plasma`
 
--------------------------------------------------------------------------------------------------
+
 ## Arch Linux Grundinstallation (`archinstall`)
 
 ### 1. Vorbereitung im Live-System
