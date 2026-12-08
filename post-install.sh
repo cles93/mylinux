@@ -22,6 +22,7 @@ echo "=== 2. System aktualisieren & offizielle Programme installieren ==="
 sudo pacman -Syu --needed --noconfirm \
     alacritty \
     fish \
+    dolphin \
     fastfetch \
     htop \
     nano \
