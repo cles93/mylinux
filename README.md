@@ -38,7 +38,7 @@ curl -fsSL https://raw.githubusercontent.com/cles93/mylinux/main/post-install.sh
    *(Ersetze `sdX` durch den Buchstaben des Sticks, z. B. `sdb`.)*
 3. **ISO auf den Stick schreiben:**
    ```bash
-   sudo dd bs=4M if="$HOME/Schreibtisch/archlinux-.iso*" of=/dev/sdX conv=fsync oflag=direct status=progress
+   sudo dd bs=4M if="$HOME/Schreibtisch/archlinux-.iso"* of=/dev/sdX conv=fsync oflag=direct status=progress
    ```
    *(Wichtig: Bei `of=/dev/sdX` das gesamte Laufwerk angeben, **ohne** Partitionsnummer wie `sdb1`. Sobald der Befehl durchgelaufen ist und der Prompt wieder erscheint, ist der Stick fertig.)*
 
