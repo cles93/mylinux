@@ -29,7 +29,12 @@ sudo pacman -Syu --needed --noconfirm \
     steam \
     discord \
     zram-generator \
-    flatpak
+    flatpak \
+    pacman-contrib \
+    lib32-nvidia-utils \
+    libva-nvidia-driver \
+    gamemode \
+    lib32-gamemode
 
 echo "=== 3. Flathub einrichten & Brave Browser installieren ==="
 sudo flatpak remote-add --system --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
@@ -49,18 +54,22 @@ else
     echo "ZRAM-Konfiguration existiert bereits."
 fi
 
-echo "=== 5. fish als Standard-Shell setzen ==="
+echo "=== 5. Systemdienste (SSD TRIM & Pacman-Cache) aktivieren ==="
+sudo systemctl enable --now fstrim.timer
+sudo systemctl enable --now paccache.timer
+
+echo "=== 6. fish als Standard-Shell setzen ==="
 if [ "$SHELL" != "/usr/bin/fish" ]; then
     sudo chsh -s /usr/bin/fish "$USER"
     echo "Standard-Shell auf fish geändert (wird beim nächsten Login aktiv)."
 fi
 
-echo "=== 6. Alacritty-Konfiguration herunterladen ==="
+echo "=== 7. Alacritty-Konfiguration herunterladen ==="
 mkdir -p "$HOME/.config/alacritty"
 curl -fsSL https://raw.githubusercontent.com/cles93/mylinux/main/alacritty.toml -o "$HOME/.config/alacritty/alacritty.toml"
 echo "Alacritty-Konfiguration wurde eingerichtet."
 
-echo "=== 7. KDE Plasma Einstellungen übernehmen ==="
+echo "=== 8. KDE Plasma Einstellungen übernehmen ==="
 KDE_FILES=("kdeglobals" "kwinrc" "kglobalshortcutsrc" "konsolerc" "plasmashellrc")
 
 for file in "${KDE_FILES[@]}"; do
