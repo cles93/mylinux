@@ -5,7 +5,6 @@
 Post-Install-Skript für eine **Arch Linux (KDE Plasma)** Installation.
 
 ### Installation starten
-
 Nach dem ersten Login im Terminal ausführen (als normaler Benutzer, nicht als `root`):
 
 ```bash
@@ -13,12 +12,43 @@ curl -fsSL https://raw.githubusercontent.com/cles93/mylinux/main/post-install.sh
 ```
 
 ### Enthaltene Anpassungen
-
 * **Paketquellen:** Aktiviert `multilib` in der `pacman.conf` und richtet `Flathub` ein
 * **Pacman-Pakete:** `alacritty`, `fish`, `fastfetch`, `htop`, `nano`, `veracrypt`, `steam`, `discord`, `zram-generator`, `flatpak`
 * **Flatpak:** `Brave Browser`
 * **System & Configs:** Richtet `ZRAM` ein, setzt `fish` als Standard-Shell und übernimmt eigene Einstellungen für `Alacritty` und `KDE Plasma`
 
+## USB-Stick vorbereiten
+
+### 1. Aktuelles Arch Linux herunterladen
+* **Offizielle Seite:** [archlinux.org/download](https://archlinux.org/download/)
+* Ganz nach unten zu **HTTP Direct Downloads** $\rightarrow$ **Germany** scrollen, einen deutschen Spiegelserver wählen (z. B. *RWTH Aachen* oder *Selfnet*) und die Datei `archlinux-2026.xx.xx-x86_64.iso` herunterladen (ca. 1,2 GB).
+
+### 2. USB-Stick unter Linux erstellen (`dd`)
+*(Alle vorhandenen Daten auf dem USB-Stick werden dabei gelöscht.)*
+
+1. **USB-Stick einstecken und Gerätenamen prüfen:**
+   ```bash
+   lsblk
+   ```
+   Den Stick anhand seiner Speichergröße identifizieren (z. B. `sdb` oder `sdc` – **nicht** die interne SSD wie `nvme0n1` oder `sda` auswählen).
+2. **Stick aushängen (falls automatisch eingebunden):**
+   ```bash
+   sudo umount /dev/sdX*
+   ```
+   *(Ersetze `sdX` durch den Buchstaben des Sticks, z. B. `sdb`.)*
+3. **ISO auf den Stick schreiben:**
+   ```bash
+   sudo dd bs=4M if=~/Downloads/archlinux-*.iso of=/dev/sdX conv=fsync oflag=direct status=progress
+   ```
+   *(Wichtig: Bei `of=/dev/sdX` das gesamte Laufwerk angeben, **ohne** Partitionsnummer wie `sdb1`. Sobald der Befehl durchgelaufen ist und der Prompt wieder erscheint, ist der Stick fertig.)*
+
+### 3. Alternative Optionen
+* **Ventoy (Empfehlung für Dual-Boot):** Den Stick einmalig mit [Ventoy](https://www.ventoy.net/) einrichten. Danach lassen sich die `archlinux.iso` **und** die `Windows.iso` einfach per Dateimanager auf den Stick kopieren und beim Booten über ein Menü auswählen.
+* **Unter Windows:** Falls kein Linux-System verfügbar ist, das Image mit [Rufus](https://rufus.ie/) oder [balenaEtcher](https://etcher.balena.io/) auf den Stick schreiben.
+
+### 4. Einstellungen vor dem Booten
+* **Secure Boot deaktivieren:** Das offizielle Arch-ISO ist nicht für Secure Boot signiert – **Secure Boot** im UEFI/BIOS ausschalten.
+* **Im UEFI-Modus starten:** Beim Einschalten des PCs das Boot-Menü öffnen (je nach Mainboard meist `F11`, `F12`, `F8` oder `Esc`) und den USB-Stick explizit mit dem Zusatz **UEFI** auswählen.
 
 ## Arch Linux Grundinstallation (`archinstall`)
 
