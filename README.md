@@ -1,6 +1,6 @@
 # mylinux
 
-Persönliches Post-Install-Skript für eine **Arch Linux (KDE Plasma)** Installation.
+Post-Install-Skript für eine **Arch Linux (KDE Plasma)** Installation.
 
 ## Installation starten
 
