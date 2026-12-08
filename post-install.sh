@@ -23,6 +23,7 @@ sudo pacman -Syu --needed --noconfirm \
     alacritty \
     fish \
     dolphin \
+    kate \
     fastfetch \
     htop \
     nano \
