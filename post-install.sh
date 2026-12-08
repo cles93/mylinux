@@ -77,7 +77,7 @@ for file in "${KDE_FILES[@]}"; do
 done
 echo "KDE-Einstellungen wurden eingespielt."
 
-echo "=== Fertig! (Hinweis: PyCharm bei Bedarf noch manuell installieren) ==="
+echo "=== Fertig! ==="
 read -rp "Wollen Sie jetzt neustarten? [j/N] " antwort
 if [[ "$antwort" =~ ^[jJyY]$ ]]; then
     echo "System wird neu gestartet..."
