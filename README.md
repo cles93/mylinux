@@ -1,4 +1,6 @@
-## mylinux
+# mylinux
+
+## Post-Install-Skript
 
 Post-Install-Skript für eine **Arch Linux (KDE Plasma)** Installation.
 
@@ -31,7 +33,7 @@ curl -fsSL https://raw.githubusercontent.com/cles93/mylinux/main/post-install.sh
    archinstall
    ```
 
-### 2. Partitionierung (ca. 730 GiB Arch + ~200 GiB frei für Windows)
+### 2. Partitionierung (ca. 700 GiB Arch + ~200 GiB frei für Windows)
 Unter **Disk configuration** $\rightarrow$ **Partitioning** $\rightarrow$ **Manual Partitioning** die 1-TB-Festplatte auswählen und wie folgt aufteilen:
 
 1. **EFI-Boot-Partition:**
@@ -39,15 +41,15 @@ Unter **Disk configuration** $\rightarrow$ **Partitioning** $\rightarrow$ **Manu
    * **Dateisystem:** `fat32`
    * **Mountpoint:** `/boot`
 2. **Arch-Systempartition (alles in einer Partition, ohne separates `/home`):**
-   * **Größe:** `730GiB`
+   * **Größe:** `700GiB`
    * **Dateisystem:** `ext4`
    * **Mountpoint:** `/`
-3. **Windows-Platz:** Den restlichen Speicherplatz (**ca. 200 GiB**) einfach **unzugeordnet (free space)** lassen.
+3. **Windows-Platz:** Den restlichen Speicherplatz einfach **unzugeordnet (free space)** lassen.
 
 ### 3. Empfohlene Einstellungen im `archinstall`-Menü
 * **Bootloader:** `Grub` *(ideal für späteres Dual-Boot mit Windows)*
 * **Swap:** `True` *(aktiviert ZRAM)*
-* **Hostname:** z. B. `C-Main`
+* **Hostname:** z. B. `PC-Main`
 * **User account:** Eigenen Benutzer anlegen und **Superuser (`sudo`)** aktivieren
 * **Profile:**
   * **Type:** `Desktop` $\rightarrow$ `KDE Plasma`
