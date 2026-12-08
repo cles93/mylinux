@@ -14,5 +14,5 @@ curl -fsSL https://raw.githubusercontent.com/cles93/mylinux/main/post-install.sh
 
 * **Paketquellen:** Aktiviert `multilib` in der `pacman.conf` und richtet `Flathub` ein
 * **Pacman-Pakete:** `alacritty`, `fish`, `fastfetch`, `htop`, `nano`, `veracrypt`, `steam`, `discord`, `zram-generator`, `flatpak`
-* **Flatpak:** Brave Browser
+* **Flatpak:** `Brave Browser`
 * **System & Configs:** Richtet ZRAM ein, setzt `fish` als Standard-Shell und übernimmt eigene Einstellungen für Alacritty und KDE Plasma
